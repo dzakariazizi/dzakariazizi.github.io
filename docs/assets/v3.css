@@ -815,8 +815,8 @@ body { background-color: var(--bg); color: var(--text);
 .about__media > img.about__cut { background: radial-gradient(circle at 38% 28%, #2a2a2a, #0f0f0f 70%); }
 
 /* ---------- Badge bulat: panah di tengah (bukan ikut berputar) ---------- */
-.badge-round svg:first-child { position: static; width: auto; height: auto; animation: none; }
-.badge-round > svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 16s linear infinite; }
+.badge-round > span svg:first-child { position: static; inset: auto; width: 1.25rem; height: 1.25rem; animation: none; }
+.badge-round > svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 16s linear infinite; }
 .badge-round > span { box-shadow: 0 0 22px rgba(200, 243, 29, .45); }
 .badge-round > span svg { width: 1.25rem; height: 1.25rem; }
 
