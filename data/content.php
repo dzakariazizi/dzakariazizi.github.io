@@ -159,7 +159,10 @@ return [
             ['value' => 30, 'suffix' => '+', 'label' => 'Packaging projects'],
             ['value' => 20, 'suffix' => '+', 'label' => 'Happy clients'],
         ],
-        'tools' => ['Adobe Illustrator', 'Photoshop', 'InDesign', 'Figma', 'Dimension', 'Blender', 'Procreate'],
+        'tools' => ['Adobe Illustrator', 'Adobe Photoshop', 'CorelDRAW', 'Figma', 'Canva', 'Affinity', 'CapCut'],
+        'tools_office' => ['Microsoft Word', 'Microsoft Excel', 'Microsoft PowerPoint'],
+        'tools_ai' => ['Claude', 'Gemini', 'DeepSeek', 'OpenCode'],
+        'tools_code' => ['HTML', 'CSS', 'PHP', 'JavaScript'],
     ],
 
     // ------------------------------------------------------------

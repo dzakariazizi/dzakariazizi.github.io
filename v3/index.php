@@ -117,7 +117,7 @@ require __DIR__ . '/_parts/head.php';
     <div class="wrap about">
         <div class="about__media reveal" data-duo>
             <span class="about__ring" aria-hidden="true"></span>
-            <span class="selframe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="selframe__tag"><?= e($p['first']) ?>.png</span></span>
+            <span class="selframe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><span class="selframe__tag">Graphic designer</span></span>
             <?php $aboutImg = $cutout ?: $photo; $aboutC = $cutout ? $cutoutC : $photoC; ?>
             <?php if ($aboutImg): ?>
                 <img class="<?= $cutout ? 'about__cut' : '' ?>" src="<?= e(u($aboutImg)) ?>" alt="<?= e($full) ?>" loading="lazy">
@@ -155,16 +155,29 @@ require __DIR__ . '/_parts/head.php';
     <div class="wrap">
         <header class="shead reveal">
             <span class="eyebrow">My Favorite Tools</span>
-            <h2>Design Tools That <em>Power My Work</em></h2>
+            <h2>The Tools That <em>Power My Work</em><?= spark('shead__spark') ?></h2>
         </header>
-        <ul class="tools">
-            <?php foreach ($c['about']['tools'] as $i => $t): [$ab, $fg, $bg] = tool_badge($t); ?>
-                <li class="tool reveal" style="--i:<?= $i ?>">
-                    <span class="tool__ico" style="--fg:<?= $fg ?>;--bg:<?= $bg ?>"><?= e($ab) ?></span>
-                    <b><?= e($t) ?></b>
-                </li>
-            <?php endforeach; ?>
-        </ul>
+        <?php
+        $toolGroups = [
+            ['Design tools', 'Where the work gets made', $c['about']['tools'] ?? []],
+            ['Office tools', 'Briefs, budgets and presentations', $c['about']['tools_office'] ?? []],
+            ['AI tools', 'Research, copy and faster workflows', $c['about']['tools_ai'] ?? []],
+            ['Programming', 'Building websites like this one', $c['about']['tools_code'] ?? []],
+        ];
+        ?>
+        <?php foreach ($toolGroups as $gi => [$gName, $gNote, $gList]): if (!$gList) continue; ?>
+            <div class="tgroup reveal">
+                <div class="tgroup__head"><span class="tgroup__no"><?= str_pad((string)($gi + 1), 2, '0', STR_PAD_LEFT) ?></span><h3><?= e($gName) ?></h3><small><?= e($gNote) ?></small></div>
+                <ul class="tools">
+                    <?php foreach ($gList as $i => $t): [$ab, $fg, $bg] = tool_badge($t); ?>
+                        <li class="tool reveal" style="--i:<?= $i ?>">
+                            <span class="tool__ico<?= mb_strlen($ab) > 2 ? ' tool__ico--sm' : '' ?>" style="--fg:<?= $fg ?>;--bg:<?= $bg ?>"><?= e($ab) ?></span>
+                            <b><?= e($t) ?></b>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+        <?php endforeach; ?>
     </div>
 </section>
 

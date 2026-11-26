@@ -813,3 +813,19 @@ body { background-color: var(--bg); color: var(--text);
 .hero__arc { background: radial-gradient(circle at 42% 18%, #262626, #121212 45%, #0c0c0c 70%); }
 .hero__img--cut { filter: drop-shadow(0 0 40px rgba(0, 0, 0, .55)); }
 .about__media > img.about__cut { background: radial-gradient(circle at 38% 28%, #2a2a2a, #0f0f0f 70%); }
+
+/* ---------- Badge bulat: panah di tengah (bukan ikut berputar) ---------- */
+.badge-round svg:first-child { position: static; width: auto; height: auto; animation: none; }
+.badge-round > svg { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 16s linear infinite; }
+.badge-round > span { box-shadow: 0 0 22px rgba(200, 243, 29, .45); }
+.badge-round > span svg { width: 1.25rem; height: 1.25rem; }
+
+/* ---------- Tools per kelompok ---------- */
+.tgroup + .tgroup { margin-top: 2.6rem; }
+.tgroup__head { display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; margin-bottom: 1rem; padding-bottom: .9rem; border-bottom: 1px solid var(--line); }
+.tgroup__no { font-size: .85rem; font-weight: 700; color: var(--or); }
+.tgroup__head h3 { font-size: clamp(1.2rem, 2vw, 1.45rem); }
+.tgroup__head small { color: var(--muted); font-size: .9rem; margin-left: auto; }
+@media (max-width: 720px) { .tgroup__head small { margin-left: 0; width: 100%; } }
+.tool__ico--sm { font-size: 1rem; letter-spacing: 0; }
+.tgroup .tools { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
