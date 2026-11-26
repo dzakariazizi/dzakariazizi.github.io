@@ -158,26 +158,44 @@ require __DIR__ . '/_parts/head.php';
             <h2>The Tools That <em>Power My Work</em><?= spark('shead__spark') ?></h2>
         </header>
         <?php
-        $toolGroups = [
-            ['Design tools', 'Where the work gets made', $c['about']['tools'] ?? []],
-            ['Office tools', 'Briefs, budgets and presentations', $c['about']['tools_office'] ?? []],
-            ['AI tools', 'Research, copy and faster workflows', $c['about']['tools_ai'] ?? []],
-            ['Programming', 'Building websites like this one', $c['about']['tools_code'] ?? []],
-        ];
+        $ico = function (string $t): string {
+            [$ab, $fg, $bg] = tool_badge($t);
+            return '<span class="tool__ico' . (mb_strlen($ab) > 2 ? ' tool__ico--sm' : '') . '" style="--fg:' . $fg . ';--bg:' . $bg . '">' . e($ab) . '</span>';
+        };
+        $design = $c['about']['tools'] ?? [];
+        $others = array_filter([
+            ['Office Tools', $c['about']['tools_office'] ?? []],
+            ['AI Tools', $c['about']['tools_ai'] ?? []],
+            ['Video & Motion', $c['about']['tools_video'] ?? []],
+            ['Programming', $c['about']['tools_code'] ?? []],
+        ], fn($g) => $g[1]);
         ?>
-        <?php foreach ($toolGroups as $gi => [$gName, $gNote, $gList]): if (!$gList) continue; ?>
-            <div class="tgroup reveal">
-                <div class="tgroup__head"><span class="tgroup__no"><?= str_pad((string)($gi + 1), 2, '0', STR_PAD_LEFT) ?></span><h3><?= e($gName) ?></h3><small><?= e($gNote) ?></small></div>
-                <ul class="tools">
-                    <?php foreach ($gList as $i => $t): [$ab, $fg, $bg] = tool_badge($t); ?>
-                        <li class="tool reveal" style="--i:<?= $i ?>">
-                            <span class="tool__ico<?= mb_strlen($ab) > 2 ? ' tool__ico--sm' : '' ?>" style="--fg:<?= $fg ?>;--bg:<?= $bg ?>"><?= e($ab) ?></span>
-                            <b><?= e($t) ?></b>
-                        </li>
+        <?php if ($design): ?>
+            <div class="tmain reveal">
+                <div class="tmain__head">
+                    <span class="tmain__no">01</span>
+                    <div><h3>Design Tools</h3><small>My main toolkit, where every logo, package and layout gets made</small></div>
+                    <span class="tmain__tag">Core skill</span>
+                </div>
+                <ul class="tools tools--main">
+                    <?php foreach (array_values($design) as $i => $t): ?>
+                        <li class="tool reveal" style="--i:<?= $i ?>"><?= $ico($t) ?><b><?= e($t) ?></b></li>
                     <?php endforeach; ?>
                 </ul>
             </div>
-        <?php endforeach; ?>
+        <?php endif; ?>
+        <?php if ($others): ?>
+            <div class="tside">
+                <?php foreach (array_values($others) as $gi => [$gName, $gList]): ?>
+                    <div class="tside__card reveal" style="--i:<?= $gi ?>">
+                        <div class="tside__head"><span><?= str_pad((string)($gi + 2), 2, '0', STR_PAD_LEFT) ?></span><h3><?= e($gName) ?></h3></div>
+                        <ul class="tchips">
+                            <?php foreach ($gList as $t): ?><li><?= $ico($t) ?><?= e($t) ?></li><?php endforeach; ?>
+                        </ul>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        <?php endif; ?>
     </div>
 </section>
 
