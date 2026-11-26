@@ -163,7 +163,7 @@ Website di internet adalah **salinan statis** dari desain /v3/. Dashboard tetap 
    git push
    ```
 4. Sekali saja: di GitHub buka repo → **Settings → Pages** → Source: **Deploy from a branch** → Branch **main**, folder **/docs** → Save.
-   Website tampil di `https://ziletterid.github.io/portfolio/` setelah ±1 menit.
+   Website tampil di `https://dzakariazizi.github.io/` setelah ±1 menit.
 
 **Catatan**
 - Folder `storage/` (password dan data dashboard) tidak ikut ter-upload (ada di `.gitignore`).
