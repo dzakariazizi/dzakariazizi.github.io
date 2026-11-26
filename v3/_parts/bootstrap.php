@@ -44,6 +44,31 @@ function social_icon(string $label): string
     return '<svg viewBox="0 0 24 24" aria-hidden="true">' . $p . '</svg>';
 }
 
+/**
+ * Logo software asli dari assets/img/tools/<nama>.(webp|png|svg|jpg).
+ * Nama file dicocokkan dengan nama tool, mis. illustrator.webp → "Adobe Illustrator".
+ */
+function tool_logo(string $name): ?string
+{
+    static $files = null;
+    if ($files === null) {
+        $files = [];
+        foreach (glob(ROOT . '/assets/img/tools/*') ?: [] as $f) {
+            if (preg_match('/\.(webp|png|svg|jpe?g)$/i', $f)) {
+                $files[strtolower(pathinfo($f, PATHINFO_FILENAME))] = $f;
+            }
+        }
+        uksort($files, fn($a, $b) => strlen($b) <=> strlen($a));
+    }
+    $key = preg_replace('/[^a-z0-9]/', '', strtolower($name));
+    foreach ($files as $base => $f) {
+        if ($base !== '' && str_contains($key, preg_replace('/[^a-z0-9]/', '', $base))) {
+            return 'assets/img/tools/' . basename($f) . '?v=' . filemtime($f);
+        }
+    }
+    return null;
+}
+
 /** Ikon software: [singkatan, warna teks, warna latar] */
 function tool_badge(string $name): array
 {

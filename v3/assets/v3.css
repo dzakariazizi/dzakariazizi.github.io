@@ -861,3 +861,11 @@ body { background-color: var(--bg); color: var(--text);
     .tmain__tag { margin-left: 0; }
     .tools--main { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ---------- Logo asli software ---------- */
+.tool__logo { display: grid; place-items: center; width: 3.6rem; height: 3.6rem; }
+.tool__logo img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, .45)); transition: transform .35s var(--ease); }
+.tool:hover .tool__logo img { transform: translateY(-3px) scale(1.05); }
+.tools--main .tool__logo { width: 4.4rem; height: 4.4rem; }
+.tchips .tool__logo { width: 1.6rem; height: 1.6rem; }
+.tchips .tool__logo img { filter: none; }

@@ -159,6 +159,9 @@ require __DIR__ . '/_parts/head.php';
         </header>
         <?php
         $ico = function (string $t): string {
+            if ($logo = tool_logo($t)) {
+                return '<span class="tool__logo"><img src="' . e(u($logo)) . '" alt="" loading="lazy" decoding="async"></span>';
+            }
             [$ab, $fg, $bg] = tool_badge($t);
             return '<span class="tool__ico' . (mb_strlen($ab) > 2 ? ' tool__ico--sm' : '') . '" style="--fg:' . $fg . ';--bg:' . $bg . '">' . e($ab) . '</span>';
         };
