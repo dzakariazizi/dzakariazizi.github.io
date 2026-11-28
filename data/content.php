@@ -13,7 +13,7 @@ return [
     // ------------------------------------------------------------
     'meta' => [
         'title'       => 'Dzakaria Azizi — Graphic Designer',
-        'description' => 'Portfolio Dzakaria Azizi, graphic designer dari Karanganyar: desain kemasan, logo & identitas brand, dan UI/UX.',
+        'description' => 'Portfolio Dzakaria Azizi, graphic designer dari Surakarta: desain kemasan, visual media sosial, dan aset microstock.',
         'url'         => 'https://example.com',
     ],
 
@@ -26,8 +26,8 @@ return [
         'first'    => 'Dzakaria',
         'last'     => 'Azizi',
         'role'     => 'Graphic Designer',
-        'city'     => 'Karanganyar, ID',
-        'location' => 'Karanganyar, Central Java, Indonesia',
+        'city'     => 'Surakarta, ID',
+        'location' => 'Surakarta, Central Java, Indonesia',
         'timezone' => 'Asia/Jakarta',
         'email'    => 'email@kamu.com',            // GANTI dengan email aslimu
         'phone'    => '+62 812 0000 0000',         // GANTI dengan nomor aslimu
@@ -150,11 +150,11 @@ return [
     // 6. ABOUT
     // ------------------------------------------------------------
     'about' => [
-        'statement' => 'I design packaging, logos and brand identities that help small and growing brands look as good as what they make, plus the screens their customers tap every day.',
-        'body'      => 'Based in Karanganyar, Central Java, I work with local businesses and teams across Indonesia. From the first sketch to print-ready files, I make sure every detail survives the trip from screen to shelf.',
+        'statement' => 'I’m an Indonesian graphic designer based in Surakarta, specialized in packaging layout, social media visuals, and microstock asset creation.',
+        'body'      => 'My passion lies in crafting functional yet visually striking designs that help brands communicate clearly and stand out with a distinct identity. Driven by creative precision and modern workflows, I strive to deliver design solutions that leave a lasting impression.',
         // Angka statistik — GANTI dengan angka aslimu
         'stats'     => [
-            ['value' => 4,  'suffix' => '+', 'label' => 'Years of design practice'],
+            ['value' => 6,  'suffix' => '+', 'label' => 'Years of design practice'],
             ['value' => 50, 'suffix' => '+', 'label' => 'Brands & products designed'],
             ['value' => 30, 'suffix' => '+', 'label' => 'Packaging projects'],
             ['value' => 20, 'suffix' => '+', 'label' => 'Happy clients'],
@@ -164,6 +164,13 @@ return [
         'tools_ai' => ['Claude', 'Gemini', 'ChatGPT', 'DeepSeek', 'OpenCode'],
         'tools_video' => ['After Effects', 'Premiere Pro', 'CapCut', 'Remotion'],
         'tools_code' => ['HTML', 'CSS', 'PHP', 'JavaScript', 'React', 'Next.js'],
+        // Dari CV
+        'skills' => ['Packaging Design', 'Vector Art & Illustration', 'UI/UX & Frontend Design', 'Branding & Logo', 'AI Prompting & Assets Generation', 'Social Media Visuals', 'Data Entry & Processing', 'Web Development', 'Promotional Media'],
+        'soft_skills' => ['Problem Solving', 'Attention to Detail', 'Critical Thinking', 'Adaptive Workflow', 'Effective Communication'],
+        'languages' => [
+            ['name' => 'Indonesian', 'level' => 'Native language'],
+            ['name' => 'English', 'level' => 'Intermediate'],
+        ],
     ],
 
     // ------------------------------------------------------------
@@ -185,12 +192,14 @@ return [
     ],
 
     // ------------------------------------------------------------
-    // PENGALAMAN KERJA (dipakai di versi /v2/) — CONTOH, ganti dengan riwayatmu
+    // PENGALAMAN KERJA (dari CV, terbaru di atas)
     // ------------------------------------------------------------
     'experience' => [
-        ['place' => 'Freelance',            'where' => 'Karanganyar, Central Java', 'period' => '2022 — Now',  'role' => 'Graphic Designer',          'desc' => 'Packaging, logos and brand identities for UMKM and growing brands across Indonesia.'],
-        ['place' => 'Creative Studio',      'where' => 'Surakarta',                 'period' => '2021 — 2022', 'role' => 'Junior Graphic Designer',   'desc' => 'Social media campaigns, print collateral and product labels for local clients.'],
-        ['place' => 'Self-initiated',       'where' => 'Remote',                    'period' => '2020 — 2021', 'role' => 'UI/UX Designer (learning)', 'desc' => 'Designed app and website concepts to learn interaction design, from wireframe to prototype.'],
+        ['place' => 'Microstock Contributor',   'where' => 'Adobe Stock, Freepik & Shutterstock', 'period' => '2025 — Present', 'role' => 'Contributor',                            'desc' => 'Vector and AI-assisted assets published on global stock platforms.'],
+        ['place' => 'CV. Bengawan Jaya Abadi',  'where' => '',                                    'period' => '2024 — Present', 'role' => 'Packaging Designer & Graphic Designer',  'desc' => 'Packaging layouts and brand visuals for the company’s products.'],
+        ['place' => 'Happy Print',              'where' => '',                                    'period' => '2021 — 2024',    'role' => 'Graphic Designer',                       'desc' => 'Print-ready designs and promotional media for printing clients.'],
+        ['place' => 'Samudera Bibit',           'where' => '',                                    'period' => '2020 — 2021',    'role' => 'Graphic Designer',                       'desc' => 'Social media visuals and promotional materials.'],
+        ['place' => 'IT Center',                'where' => '',                                    'period' => '2019 — 2020',    'role' => 'Web Developer & Web Designer (Intern)',  'desc' => 'Internship building and designing websites.'],
     ],
 
     // ------------------------------------------------------------
@@ -211,7 +220,7 @@ return [
     // ------------------------------------------------------------
     'v3' => [
         'hello'   => 'Hello There!',
-        'tagline' => 'Graphic Designer based in Karanganyar, Indonesia',
+        'tagline' => 'Graphic Designer based in Surakarta, Indonesia',
         'quote'   => 'Dzakaria’s packaging made our product the first one customers pick up from the shelf.',
         'rating'  => '4.9',
         'hours'   => [['Monday – Friday', '09:00 – 17:00'], ['Saturday', '09:00 – 13:00']],
@@ -219,9 +228,7 @@ return [
     ],
 
     'education' => [
-        ['place' => 'Universitas Sebelas Maret', 'title' => 'Visual Communication Design', 'period' => '2018 — 2022'],
-        ['place' => 'Dicoding & Coursera',       'title' => 'UI/UX Design Certification',  'period' => '2021'],
-        ['place' => 'SMK Negeri Karanganyar',    'title' => 'Multimedia',                  'period' => '2015 — 2018'],
+        ['place' => 'Duta Bangsa University', 'title' => 'Bachelor of Information Systems', 'period' => '2022 — 2026'],
     ],
 
     // Paket harga. 'featured' => '1' untuk paket yang disorot (warna oranye).
@@ -236,7 +243,7 @@ return [
 
     'faq' => [
         ['q' => 'How long does a project take?', 'a' => 'A logo usually takes 1–2 weeks, packaging 2–3 weeks. Bigger identity projects are scheduled after the brief.'],
-        ['q' => 'Do you work with clients outside Karanganyar?', 'a' => 'Yes. Most projects run fully online over WhatsApp and video calls, anywhere in Indonesia.'],
+        ['q' => 'Do you work with clients outside Surakarta?', 'a' => 'Yes. Most projects run fully online over WhatsApp and video calls, anywhere in Indonesia.'],
         ['q' => 'What files will I receive?', 'a' => 'Print-ready PDF and AI files, PNG/JPG for digital use, and dielines for packaging. Source files are included in the bigger packages.'],
         ['q' => 'How does payment work?', 'a' => '50% down payment to start, 50% before the final files are sent. Bank transfer and e-wallets are accepted.'],
         ['q' => 'Can you help with printing?', 'a' => 'Yes. I prepare the files to your printer’s specs and can recommend printers around Solo Raya.'],
