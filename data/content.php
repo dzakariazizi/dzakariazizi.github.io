@@ -229,6 +229,8 @@ return [
 
     'education' => [
         ['place' => 'Duta Bangsa University', 'title' => 'Bachelor of Information Systems', 'period' => '2022 — 2026'],
+        ['place' => 'Skill Academy Id',       'title' => 'Graphic Designer',                'period' => '2021'],
+        ['place' => 'SMK Negeri 2 Karanganyar', 'title' => 'Software Engineering',          'period' => '2018 — 2020'],
     ],
 
     // Paket harga. 'featured' => '1' untuk paket yang disorot (warna oranye).
