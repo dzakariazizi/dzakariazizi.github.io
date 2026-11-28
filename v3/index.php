@@ -143,7 +143,7 @@ require __DIR__ . '/_parts/head.php';
                 <span class="sign"><?= e($full) ?></span>
                 <a class="contact-chip" href="mailto:<?= e($p['email']) ?>"><i><?= social_icon('mail') ?></i><span><small>Email</small><?= e($p['email']) ?></span></a>
                 <?php if (!empty($p['whatsapp'])): ?>
-                    <a class="contact-chip" href="<?= e($wa) ?>" target="_blank" rel="noopener"><i><?= social_icon('whatsapp') ?></i><span><small>WhatsApp</small><?= e($p['phone']) ?></span></a>
+                    <a class="contact-chip" href="<?= e($wa) ?>" target="_blank" rel="noopener"><i><?= social_icon('whatsapp') ?></i><span><small>WhatsApp</small>Chat with me</span></a>
                 <?php endif; ?>
             </div>
         </div>
@@ -305,7 +305,7 @@ require __DIR__ . '/_parts/head.php';
             <aside class="cinfo reveal">
                 <div class="cinfo__top">
                     <div><h3>Address</h3><p><?= e($p['location']) ?></p></div>
-                    <div><h3>Contact</h3><p>Phone : <?= e($p['phone']) ?><br>Email : <a href="mailto:<?= e($p['email']) ?>"><?= e($p['email']) ?></a></p></div>
+                    <div><h3>Contact</h3><p>Email : <a href="mailto:<?= e($p['email']) ?>"><?= e($p['email']) ?></a></p></div>
                     <div><h3>Time</h3><p><?php foreach ($v['hours'] as $h): ?><span class="hrs"><span><?= e($h[0]) ?></span><span><?= e($h[1]) ?></span></span><?php endforeach; ?></p></div>
                 </div>
                 <div class="cinfo__bot">

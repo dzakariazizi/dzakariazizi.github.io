@@ -30,7 +30,7 @@ return [
         'location' => 'Surakarta, Central Java, Indonesia',
         'timezone' => 'Asia/Jakarta',
         'email'    => 'email@kamu.com',            // GANTI dengan email aslimu
-        'phone'    => '+62 812 0000 0000',         // GANTI dengan nomor aslimu
+        'phone'    => '',
         'whatsapp' => '6281200000000',             // GANTI: format 62xxx tanpa + dan spasi (untuk tombol WhatsApp)
         'status'   => 'Open for freelance projects',
     ],
@@ -191,7 +191,6 @@ return [
     // PENGALAMAN KERJA (dari CV, terbaru di atas)
     // ------------------------------------------------------------
     'experience' => [
-        ['place' => 'Microstock Contributor',   'where' => 'Adobe Stock, Freepik & Shutterstock', 'period' => '2025 — Present', 'role' => 'Contributor',                            'desc' => 'Vector and AI-assisted assets published on global stock platforms.'],
         ['place' => 'CV. Bengawan Jaya Abadi',  'where' => '',                                    'period' => '2024 — Present', 'role' => 'Packaging Designer & Graphic Designer',  'desc' => 'Packaging layouts and brand visuals for the company’s products.'],
         ['place' => 'Happy Print',              'where' => '',                                    'period' => '2021 — 2024',    'role' => 'Graphic Designer',                       'desc' => 'Print-ready designs and promotional media for printing clients.'],
         ['place' => 'Samudera Bibit',           'where' => '',                                    'period' => '2020 — 2021',    'role' => 'Graphic Designer',                       'desc' => 'Social media visuals and promotional materials.'],

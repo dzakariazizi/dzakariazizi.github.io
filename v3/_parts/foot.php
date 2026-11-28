@@ -25,7 +25,6 @@
             <div>
                 <h3>Contact</h3>
                 <a href="mailto:<?= e($p['email']) ?>"><?= e($p['email']) ?></a>
-                <span><?= e($p['phone']) ?></span>
                 <span><?= e($p['location']) ?></span>
             </div>
             <form class="ftr__wa" data-wa="<?= e(!empty($p['whatsapp']) ? $wa : '') ?>" data-mail="<?= e($p['email']) ?>">
