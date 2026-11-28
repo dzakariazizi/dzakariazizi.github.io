@@ -150,6 +150,35 @@ require __DIR__ . '/_parts/head.php';
     </div>
 </section>
 
+<!-- ============ SKILLS ============ -->
+<?php $sk = $c['about']['skills'] ?? []; $ss = $c['about']['soft_skills'] ?? []; ?>
+<?php if ($sk || $ss): ?>
+<section class="sec skills" id="skills">
+    <div class="wrap skills__grid">
+        <div class="skills__intro reveal">
+            <span class="eyebrow">What I Do Best</span>
+            <h2>Skills That <em>Shape My Work</em></h2>
+            <p>From packaging on the shelf to visuals on the feed, these are the things I do every day.</p>
+            <?php if ($ss): ?>
+                <div class="skills__soft">
+                    <span class="skills__label">Personal skills</span>
+                    <ul>
+                        <?php foreach ($ss as $t): ?><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><?= e($t) ?></li><?php endforeach; ?>
+                    </ul>
+                </div>
+            <?php endif; ?>
+        </div>
+        <?php if ($sk): ?>
+            <ol class="skills__list">
+                <?php foreach (array_values($sk) as $i => $t): ?>
+                    <li class="reveal" style="--i:<?= $i ?>"><span class="skills__no"><?= str_pad((string)($i + 1), 2, '0', STR_PAD_LEFT) ?></span><b><?= e($t) ?></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+                <?php endforeach; ?>
+            </ol>
+        <?php endif; ?>
+    </div>
+</section>
+<?php endif; ?>
+
 <!-- ============ TOOLS ============ -->
 <section class="sec" id="tools">
     <div class="wrap">
@@ -211,7 +240,7 @@ require __DIR__ . '/_parts/head.php';
             <span class="eyebrow">Education &amp; Work</span>
             <h2>My <em>Education</em> &amp; <em>Work Experience</em></h2>
         </header>
-        <?php $sk = $c['about']['skills'] ?? []; $ss = $c['about']['soft_skills'] ?? []; $lg = $c['about']['languages'] ?? []; ?>
+        <?php $lg = $c['about']['languages'] ?? []; ?>
         <div class="resume">
             <article class="rcard reveal">
                 <h3><span class="rcard__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 10 5-10 5L2 9Z M6 11.3V16c0 1.2 2.7 3 6 3s6-1.8 6-3v-4.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>Education</h3>
@@ -236,22 +265,6 @@ require __DIR__ . '/_parts/head.php';
                 </ul>
             </article>
         </div>
-        <?php if ($sk || $ss): ?>
-        <div class="resume resume--skills">
-            <?php if ($sk): ?>
-            <article class="rcard reveal">
-                <h3><span class="rcard__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 10.5-10.5a2.1 2.1 0 0 0-3-3L5 16l-1 4ZM14 7l3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>Technical Skills</h3>
-                <div class="skchips"><?php foreach ($sk as $s): ?><span><?= e($s) ?></span><?php endforeach; ?></div>
-            </article>
-            <?php endif; ?>
-            <?php if ($ss): ?>
-            <article class="rcard reveal">
-                <h3><span class="rcard__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M5 20c.6-3.6 3.4-6 7-6s6.4 2.4 7 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>Personal Skills</h3>
-                <div class="skchips skchips--soft"><?php foreach ($ss as $s): ?><span><?= e($s) ?></span><?php endforeach; ?></div>
-            </article>
-            <?php endif; ?>
-        </div>
-        <?php endif; ?>
     </div>
 </section>
 
