@@ -22,14 +22,21 @@ require __DIR__ . '/_parts/head.php';
         </div>
 
         <div class="hero__stage">
-            <aside class="hero__left reveal">
-                <svg class="quote-mark" viewBox="0 0 32 24" aria-hidden="true"><path d="M0 24V14C0 6 4 1.5 12 0l1.5 3.4C8.8 5 6.8 8 6.6 11H13v13Zm19 0V14c0-8 4-12.5 12-14l1.5 3.4c-4.7 1.6-6.7 4.6-6.9 7.6H32v13Z" fill="currentColor"/></svg>
-                <p><?= e($v['quote']) ?></p>
-                <div class="rating">
-                    <b><?= e($v['rating']) ?></b>
-                    <span class="stars" aria-label="<?= e($v['rating']) ?> out of 5"><?= str_repeat('<i>★</i>', 5) ?></span>
+            <?php
+            $now = $c['experience'][0] ?? null;
+            $since = null;
+            foreach ($c['experience'] as $ex) { if (preg_match('/\d{4}/', (string)$ex['period'], $m)) { $since = $since ? min($since, (int)$m[0]) : (int)$m[0]; } }
+            ?>
+            <aside class="hero__left hero__now reveal">
+                <?php if ($now): ?>
+                    <span class="now__tag"><span class="dot"></span>Currently</span>
+                    <p class="now__role"><?= e($now['role']) ?></p>
+                    <b class="now__place">at <?= e($now['place']) ?></b>
+                <?php endif; ?>
+                <div class="rating now__stat">
+                    <b><?= count($c['experience']) ?></b>
+                    <small>Workplaces<?= $since ? '<br>since ' . $since : '' ?></small>
                 </div>
-                <small><?= e(($stats[1]['value'] ?? 50) . ($stats[1]['suffix'] ?? '+') . ' ' . ($stats[1]['label'] ?? 'brands designed')) ?></small>
             </aside>
 
             <div class="hero__photo" data-duo>

@@ -135,10 +135,8 @@ return [
             'desc'   => 'Teks khusus desain ketiga: pendidikan, paket harga, FAQ, dan jam kerja.',
             'fields' => [
                 ['path' => 'v3.hello', 'label' => 'Sapaan di atas nama', 'type' => 'text', 'max' => 30, 'half' => true],
-                ['path' => 'v3.rating', 'label' => 'Rating (mis. 4.9)', 'type' => 'text', 'max' => 4, 'half' => true],
                 ['path' => 'v3.tagline', 'label' => 'Kalimat di bawah nama', 'type' => 'text', 'max' => 90],
                 ['path' => 'v3.web3forms_key', 'label' => 'Access key Web3Forms (untuk versi online)', 'type' => 'text', 'max' => 64, 'hint' => 'Opsional. Daftar gratis di web3forms.com pakai email kamu, lalu tempel access key-nya di sini. Kalau kosong, form kontak di versi online akan membuka WhatsApp.'],
-                ['path' => 'v3.quote', 'label' => 'Kutipan klien di hero', 'type' => 'textarea', 'max' => 220],
                 ['path' => 'v3.hours', 'label' => 'Jam kerja', 'type' => 'repeater', 'max' => 4, 'item' => 'Jadwal', 'fields' => [
                     ['key' => '0', 'label' => 'Hari', 'type' => 'text', 'max' => 30, 'half' => true],
                     ['key' => '1', 'label' => 'Jam', 'type' => 'text', 'max' => 30, 'half' => true],
