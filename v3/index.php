@@ -240,7 +240,6 @@ require __DIR__ . '/_parts/head.php';
             <span class="eyebrow">Education &amp; Work</span>
             <h2>My <em>Education</em> &amp; <em>Work Experience</em></h2>
         </header>
-        <?php $lg = $c['about']['languages'] ?? []; ?>
         <div class="resume">
             <article class="rcard reveal">
                 <h3><span class="rcard__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 10 5-10 5L2 9Z M6 11.3V16c0 1.2 2.7 3 6 3s6-1.8 6-3v-4.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>Education</h3>
@@ -249,12 +248,6 @@ require __DIR__ . '/_parts/head.php';
                         <li><div><b><?= e($ed['place']) ?></b><small><?= e($ed['title']) ?></small></div><span class="period <?= $i === 0 ? 'is-on' : '' ?>"><?= e($ed['period']) ?></span></li>
                     <?php endforeach; ?>
                 </ul>
-                <?php if ($lg): ?>
-                <h3 class="rcard__sub"><span class="rcard__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 12h16M12 4c2.4 2.2 3.5 5 3.5 8s-1.1 5.8-3.5 8c-2.4-2.2-3.5-5-3.5-8S9.6 6.2 12 4Z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>Languages</h3>
-                <ul>
-                    <?php foreach ($lg as $l): ?><li><div><b><?= e($l['name'] ?? '') ?></b><small><?= e($l['level'] ?? '') ?></small></div></li><?php endforeach; ?>
-                </ul>
-                <?php endif; ?>
             </article>
             <article class="rcard reveal">
                 <h3><span class="rcard__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span>Work Experience</h3>

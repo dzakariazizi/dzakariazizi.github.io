@@ -167,10 +167,6 @@ return [
         // Dari CV
         'skills' => ['Packaging Design', 'Vector Art & Illustration', 'UI/UX & Frontend Design', 'Branding & Logo', 'AI Prompting & Assets Generation', 'Social Media Visuals', 'Data Entry & Processing', 'Web Development', 'Promotional Media'],
         'soft_skills' => ['Problem Solving', 'Attention to Detail', 'Critical Thinking', 'Adaptive Workflow', 'Effective Communication'],
-        'languages' => [
-            ['name' => 'Indonesian', 'level' => 'Native language'],
-            ['name' => 'English', 'level' => 'Intermediate'],
-        ],
     ],
 
     // ------------------------------------------------------------

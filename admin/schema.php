@@ -73,10 +73,6 @@ return [
                 ]],
                 ['path' => 'about.skills', 'label' => 'Technical skills (satu per baris)', 'type' => 'lines', 'max' => 16, 'itemMax' => 50, 'half' => true],
                 ['path' => 'about.soft_skills', 'label' => 'Personal skills (satu per baris)', 'type' => 'lines', 'max' => 10, 'itemMax' => 50, 'half' => true],
-                ['path' => 'about.languages', 'label' => 'Bahasa', 'type' => 'repeater', 'max' => 5, 'item' => 'Bahasa', 'fields' => [
-                    ['key' => 'name', 'label' => 'Bahasa', 'type' => 'text', 'max' => 30, 'half' => true],
-                    ['key' => 'level', 'label' => 'Tingkat', 'type' => 'text', 'max' => 30, 'half' => true],
-                ]],
                 ['path' => 'about.tools', 'label' => 'Design tools — ditampilkan paling besar (satu per baris)', 'type' => 'lines', 'max' => 20, 'itemMax' => 40],
                 ['path' => 'about.tools_office', 'label' => 'Office tools (satu per baris)', 'type' => 'lines', 'max' => 12, 'itemMax' => 40, 'half' => true],
                 ['path' => 'about.tools_ai', 'label' => 'AI tools (satu per baris)', 'type' => 'lines', 'max' => 12, 'itemMax' => 40, 'half' => true],

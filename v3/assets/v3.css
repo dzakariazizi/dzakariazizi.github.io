@@ -870,7 +870,6 @@ body { background-color: var(--bg); color: var(--text);
 .tchips .tool__logo { width: 1.6rem; height: 1.6rem; }
 .tchips .tool__logo img { filter: none; }
 
-.rcard__sub { margin-top: 1.6rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
 
 /* Skills section (editorial list, not cards) */
 .skills__grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
