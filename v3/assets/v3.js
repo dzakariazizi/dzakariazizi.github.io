@@ -68,12 +68,12 @@
     if (fbox && list) {
         const search = $('[data-search]');
         const empty = $('[data-empty]');
-        let cat = ($('.is-on', fbox) || {}).dataset?.f || '*';
+        let activeCats = new Set($$('a.is-on[data-f]', fbox).map((x) => x.dataset.f).filter((f) => f !== '*'));
         const apply = () => {
             const q = (search?.value || '').trim().toLowerCase();
             let shown = 0;
             $$('.pcard', list).forEach((card) => {
-                const ok = (cat === '*' || card.dataset.cat === cat) && (!q || card.dataset.text.includes(q));
+                const ok = (!activeCats.size || activeCats.has(card.dataset.cat)) && (!q || card.dataset.text.includes(q));
                 card.hidden = !ok;
                 if (ok) { shown++; card.classList.add('is-in'); }
             });
@@ -83,16 +83,21 @@
             const a = e.target.closest('a[data-f]');
             if (!a) return;
             e.preventDefault();
-            cat = a.dataset.f;
+            const f = a.dataset.f;
+            activeCats = f === '*' ? new Set() : new Set([f]);
             $$('a', fbox).forEach((x) => x.classList.toggle('is-on', x === a));
             history.replaceState(null, '', a.href);
             apply();
         });
         search?.addEventListener('input', apply);
         /* Versi statis: kategori dibaca dari ?cat= di alamat */
-        const qc = new URLSearchParams(location.search).get('cat');
-        const qa = qc && $$('a[data-f]', fbox).find((x) => x.dataset.f === qc);
-        if (qa) { cat = qc; $$('a', fbox).forEach((x) => x.classList.toggle('is-on', x === qa)); apply(); }
+        const qc = (new URLSearchParams(location.search).get('cat') || '').split(',').map((s) => s.trim()).filter(Boolean);
+        const qLinks = qc.length ? $$('a[data-f]', fbox).filter((x) => qc.includes(x.dataset.f)) : [];
+        if (qLinks.length) {
+            activeCats = new Set(qLinks.map((x) => x.dataset.f));
+            $$('a', fbox).forEach((x) => x.classList.toggle('is-on', qLinks.includes(x)));
+            apply();
+        }
     }
 
     /* Testimonials */

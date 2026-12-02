@@ -196,22 +196,27 @@ function paragraphs(string $s): string
 
 
 /**
- * Kategori proyek untuk sebuah layanan.
- * Pakai isian 'category' di layanan; kalau kosong, dicocokkan dari kata di judulnya
- * ("Packaging design" → "Packaging", "Logo & brand identity" → "Logo & Brand identity").
+ * Daftar kategori proyek untuk sebuah layanan.
+ * Pakai isian 'category' di layanan (bisa dipisah koma); kalau kosong, dicocokkan
+ * dari kata di judulnya ("Packaging design" → "Packaging"), lalu dari chips-nya
+ * (mis. "Print & promotion" dengan chips Poster/Banner → ["Poster", "Banner"]).
  */
-function service_category(array $s, array $cats): ?string
+function service_categories(array $s, array $cats): array
 {
+    $tok = fn(string $t) => array_diff(preg_split('/[^a-z0-9\/]+/', strtolower($t)) ?: [], ['', 'design', 'and', 'the', 'desain', 'dan']);
     $want = trim((string)($s['category'] ?? ''));
     if ($want !== '') {
-        foreach ($cats as $k) {
-            if (strcasecmp($k, $want) === 0) {
-                return $k;
+        $out = [];
+        foreach (array_map('trim', explode(',', $want)) as $w) {
+            foreach ($cats as $k) {
+                if (strcasecmp($k, $w) === 0 && !in_array($k, $out, true)) {
+                    $out[] = $k;
+                }
             }
         }
-        return null;
+        return $out;
     }
-    $tok = fn(string $t) => array_diff(preg_split('/[^a-z0-9\/]+/', strtolower($t)) ?: [], ['', 'design', 'and', 'the', 'desain', 'dan']);
+
     $mine = $tok($s['title'] ?? '');
     $best = null;
     $score = 0;
@@ -221,11 +226,37 @@ function service_category(array $s, array $cats): ?string
             [$best, $score] = [$k, $n];
         }
     }
-    return $best;
+    if ($best !== null) {
+        return [$best];
+    }
+
+    $out = [];
+    foreach ($s['chips'] ?? [] as $chip) {
+        $ct = $tok((string)$chip);
+        if (!$ct) {
+            continue;
+        }
+        foreach ($cats as $k) {
+            if ((strcasecmp($k, trim((string)$chip)) === 0 || array_intersect($ct, $tok($k))) && !in_array($k, $out, true)) {
+                $out[] = $k;
+            }
+        }
+    }
+    return $out;
 }
 
-/** Proyek dalam satu kategori */
-function projects_in(array $all, ?string $cat): array
+/** Satu kategori utama untuk sebuah layanan (kompatibilitas). */
+function service_category(array $s, array $cats): ?string
 {
-    return $cat === null ? [] : array_values(array_filter($all, fn($x) => ($x['category'] ?: 'Other') === $cat));
+    return service_categories($s, $cats)[0] ?? null;
+}
+
+/** Proyek dalam satu atau beberapa kategori */
+function projects_in(array $all, string|array|null $cat): array
+{
+    $want = array_values(array_filter((array)$cat, fn($c) => $c !== null && $c !== ''));
+    if (!$want) {
+        return [];
+    }
+    return array_values(array_filter($all, fn($x) => in_array($x['category'] ?: 'Other', $want, true)));
 }

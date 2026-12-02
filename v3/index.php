@@ -89,7 +89,13 @@ require __DIR__ . '/_parts/head.php';
                         <span class="acc__title"><?= e($s['title']) ?></span>
                         <span class="acc__ico"><?= arrow() ?></span>
                     </button>
-                    <?php $sc = service_category($s, $cats); $sp = projects_in($c['projects'], $sc); $n = count($sp); ?>
+                    <?php
+                    $scs = service_categories($s, $cats);
+                    $sp  = projects_in($c['projects'], $scs);
+                    $n   = count($sp);
+                    $catParam = implode(',', array_map('rawurlencode', $scs));
+                    $catLabel = count($scs) === 1 ? $scs[0] : $s['title'];
+                    ?>
                     <div class="acc__panel">
                         <div class="acc__body">
                             <div class="acc__text">
@@ -97,13 +103,13 @@ require __DIR__ . '/_parts/head.php';
                                 <p><?= e($s['desc']) ?></p>
                                 <div class="acc__actions">
                                     <?php if ($n): ?>
-                                        <a class="btn btn--accent" href="projects.php?cat=<?= rawurlencode($sc) ?>">See <?= $n ?> <?= e($sc) ?> project<?= $n > 1 ? 's' : '' ?> <?= arrow() ?></a>
+                                        <a class="btn btn--accent" href="projects.php?cat=<?= $catParam ?>">See <?= $n ?> <?= e($catLabel) ?> project<?= $n > 1 ? 's' : '' ?> <?= arrow() ?></a>
                                     <?php endif; ?>
                                     <a class="link" href="<?= e($waText('Hi ' . $p['first'] . ', I am interested in ' . $s['title'] . '.')) ?>" target="_blank" rel="noopener">Order this design <?= arrow() ?></a>
                                 </div>
                             </div>
                             <?php if ($n): ?>
-                                <a class="sprev sprev--<?= min(3, $n) ?>" href="projects.php?cat=<?= rawurlencode($sc) ?>" aria-label="Open all <?= e($sc) ?> projects">
+                                <a class="sprev sprev--<?= min(3, $n) ?>" href="projects.php?cat=<?= $catParam ?>" aria-label="Open all <?= e($catLabel) ?> projects">
                                     <?php foreach (array_slice($sp, 0, 3) as $x): ?><span class="sprev__item"><?= project_art($x, project_images($x)) ?></span><?php endforeach; ?>
                                     <span class="sprev__badge"><?= $n ?> project<?= $n > 1 ? 's' : '' ?> <?= arrow() ?></span>
                                 </a>
