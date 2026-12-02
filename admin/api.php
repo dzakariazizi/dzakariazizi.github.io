@@ -291,8 +291,8 @@ switch ($action) {
             json_out(['ok' => false, 'error' => 'Isi judul proyek dulu.'], 422);
         }
         $list = projects();
-        if (count($list) >= 40) {
-            json_out(['ok' => false, 'error' => 'Maksimal 40 proyek.'], 422);
+        if (count($list) >= 100) {
+            json_out(['ok' => false, 'error' => 'Maksimal 100 proyek.'], 422);
         }
         $pr = clean_item(schema()['project'], [
             'title' => $title, 'client' => $title, 'category' => 'Packaging', 'year' => date('Y'),
