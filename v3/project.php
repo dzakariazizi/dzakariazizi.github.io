@@ -91,9 +91,9 @@ require __DIR__ . '/_parts/head.php';
 
         <?php if (count($imgs) > 1): ?>
             <div class="detail__gallery">
-                <?php foreach (array_slice($imgs, 1) as $k => $src): ?>
-                    <button type="button" class="reveal <?= $k === 0 && (count($imgs) - 1) % 2 === 1 ? 'is-wide' : '' ?>" data-lightbox="p" data-src="<?= e(u($src)) ?>" aria-label="Open image <?= $k + 2 ?> of <?= count($imgs) ?>">
-                        <img src="<?= e(u($src)) ?>" alt="<?= e($pr['title']) ?> — image <?= $k + 2 ?>" loading="lazy" decoding="async">
+                <?php foreach (array_slice($imgs, 1) as $k => $src): $wide = $k === 0 && (count($imgs) - 1) % 2 === 1; ?>
+                    <button type="button" class="reveal <?= $wide ? 'is-wide' : '' ?>" data-lightbox="p" data-src="<?= e(u($src)) ?>" aria-label="Open image <?= $k + 2 ?> of <?= count($imgs) ?>">
+                        <img src="<?= e(u($wide ? $src : thumb_url($src))) ?>" alt="<?= e($pr['title']) ?> — image <?= $k + 2 ?>" loading="lazy" decoding="async">
                     </button>
                 <?php endforeach; ?>
             </div>

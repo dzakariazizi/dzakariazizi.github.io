@@ -151,7 +151,7 @@ switch ($action) {
                 $stem .= '-2';
             }
             try {
-                accept_upload($f, ROOT . '/' . $rel . '/' . $stem);
+                accept_upload($f, ROOT . '/' . $rel . '/' . $stem, true, true);
                 $added++;
             } catch (RuntimeException $e) {
                 $errors[] = $f['name'] . ': ' . $e->getMessage();
@@ -186,6 +186,8 @@ switch ($action) {
         $left = list_files($rel);
         if ($left) {
             renumber($rel, $left);
+        } else {
+            prune_thumbs(ROOT . "/$rel");
         }
         json_out(state());
 
@@ -204,6 +206,9 @@ switch ($action) {
                 json_out(['ok' => false, 'error' => 'Nama itu sudah dipakai gambar lain.'], 409);
             }
             rename(ROOT . "/$rel/$name", ROOT . "/$rel/$new");
+            if (is_file(ROOT . "/$rel/_thumb/$name.webp")) {
+                rename(ROOT . "/$rel/_thumb/$name.webp", ROOT . "/$rel/_thumb/$new.webp");
+            }
         }
         json_out(state());
 
@@ -216,7 +221,7 @@ switch ($action) {
         $dir = ROOT . '/assets/img';
         $tmp = $dir . '/.upload-' . bin2hex(random_bytes(4));
         try {
-            $ext = accept_upload($f, $tmp);
+            $ext = accept_upload($f, $tmp, $kind !== 'cutout');
         } catch (RuntimeException $e) {
             json_out(['ok' => false, 'error' => $e->getMessage()], 422);
         }

@@ -59,7 +59,7 @@ require __DIR__ . '/_parts/head.php';
             </header>
             <ul class="gallery">
                 <?php foreach ($gallery as $g): ?>
-                    <li class="reveal"><button type="button" data-lightbox="gallery" data-src="<?= e(u($g)) ?>" data-caption="<?= e(label_from_file($g)) ?>"><img src="<?= e(u($g)) ?>" alt="<?= e(label_from_file($g)) ?>" loading="lazy" decoding="async"><span><?= e(label_from_file($g)) ?></span></button></li>
+                    <li class="reveal"><button type="button" data-lightbox="gallery" data-src="<?= e(u($g)) ?>" data-caption="<?= e(label_from_file($g)) ?>"><img src="<?= e(u(thumb_url($g))) ?>" alt="<?= e(label_from_file($g)) ?>" loading="lazy" decoding="async"><span><?= e(label_from_file($g)) ?></span></button></li>
                 <?php endforeach; ?>
             </ul>
         <?php endif; ?>

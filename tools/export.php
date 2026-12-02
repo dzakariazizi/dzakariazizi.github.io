@@ -81,6 +81,32 @@ function copy_dir(string $from, string $to): int
     return $n;
 }
 
+/** Hapus file/folder di $destRoot yang sudah tidak ada di $srcRoot. */
+function prune_dest(string $srcRoot, string $destRoot): int
+{
+    if (!is_dir($destRoot)) {
+        return 0;
+    }
+    $removed = 0;
+    $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($destRoot, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);
+    foreach ($it as $f) {
+        $rel = substr($f->getPathname(), strlen($destRoot) + 1);
+        if (preg_match('#(^|/)\.#', $rel)) {
+            continue;
+        }
+        $src = "$srcRoot/$rel";
+        if ($f->isDir()) {
+            if (!is_dir($src)) {
+                @rmdir($f->getPathname());
+            }
+        } elseif (!is_file($src)) {
+            @unlink($f->getPathname());
+            $removed++;
+        }
+    }
+    return $removed;
+}
+
 try {
     @mkdir($out, 0755, true);
 
@@ -108,8 +134,9 @@ try {
 
     $n  = copy_dir(ROOT . '/v3/assets', "$out/assets");
     $n += copy_dir(ROOT . '/assets/img', "$out/img");
+    $rm = prune_dest(ROOT . '/v3/assets', "$out/assets") + prune_dest(ROOT . '/assets/img', "$out/img");
     file_put_contents("$out/.nojekyll", '');
-    echo "  ✓ $n file aset disalin\n";
+    echo "  ✓ $n file aset disalin" . ($rm ? ", $rm file lama dibersihkan" : '') . "\n";
     echo "\nSelesai. Website statis ada di folder docs/ (" . count($pages) . " halaman).\n";
 } catch (Throwable $e) {
     fwrite(STDERR, "\nExport gagal: " . $e->getMessage() . "\n");

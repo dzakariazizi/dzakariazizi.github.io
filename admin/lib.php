@@ -225,7 +225,11 @@ function renumber(string $rel, array $order): void
         }
         $used[$new] = true;
         rename($t, "$abs/$new");
+        if (is_file("$abs/_thumb/$name.webp")) {
+            rename("$abs/_thumb/$name.webp", "$abs/_thumb/$new.webp");
+        }
     }
+    prune_thumbs($abs);
 }
 
 /** Pindahkan file ke storage/trash (bisa dipulihkan manual). */
@@ -246,7 +250,7 @@ function svg_safe(string $abs): bool
  * Validasi & simpan satu file upload. Mengembalikan ekstensi yang dipakai.
  * @throws RuntimeException
  */
-function accept_upload(array $f, string $destAbs): string
+function accept_upload(array $f, string $destAbs, bool $optimize = true, bool $makeThumb = false): string
 {
     if (($f['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
         $msg = match ($f['error'] ?? 0) {
@@ -284,42 +288,21 @@ function accept_upload(array $f, string $destAbs): string
         throw new RuntimeException('tidak bisa menyimpan file');
     }
     @chmod($dest, 0644);
-    shrink($dest, $ext);
+    $ext = shrink($dest, $ext, $optimize);
+    if ($makeThumb) {
+        $finalAbs = $destAbs . '.' . $ext;
+        $rel = ltrim(str_replace('\\', '/', substr($finalAbs, strlen(ROOT))), '/');
+        if (str_starts_with($rel, 'assets/img/')) {
+            thumb_url($rel);
+        }
+    }
     return $ext;
 }
 
-/** Kecilkan gambar raster yang sisi terpanjangnya > MAX_SIDE (butuh GD). */
-function shrink(string $abs, string $ext): void
+/** Optimasi gambar raster: kecilkan > MAX_SIDE dan (opsional) konversi ke WebP. */
+function shrink(string $abs, string $ext, bool $toWebp = true): string
 {
-    if (!function_exists('imagecreatetruecolor') || !in_array($ext, ['jpg', 'png', 'webp'], true)) {
-        return;
-    }
-    [$w, $h] = @getimagesize($abs) ?: [0, 0];
-    if (!$w || max($w, $h) <= MAX_SIDE) {
-        return;
-    }
-    $src = match ($ext) {
-        'jpg'  => @imagecreatefromjpeg($abs),
-        'png'  => @imagecreatefrompng($abs),
-        'webp' => @imagecreatefromwebp($abs),
-    };
-    if (!$src) {
-        return;
-    }
-    $r  = MAX_SIDE / max($w, $h);
-    $nw = (int)round($w * $r);
-    $nh = (int)round($h * $r);
-    $dst = imagecreatetruecolor($nw, $nh);
-    if ($ext !== 'jpg') {
-        imagealphablending($dst, false);
-        imagesavealpha($dst, true);
-    }
-    imagecopyresampled($dst, $src, 0, 0, 0, 0, $nw, $nh, $w, $h);
-    match ($ext) {
-        'jpg'  => imagejpeg($dst, $abs, 86),
-        'png'  => imagepng($dst, $abs, 7),
-        'webp' => imagewebp($dst, $abs, 86),
-    };
+    return optimize_raster($abs, $ext, $toWebp, MAX_SIDE, 85);
 }
 
 /* ------------------------------------------------------------------ */

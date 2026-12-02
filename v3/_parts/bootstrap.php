@@ -111,7 +111,7 @@ function tool_badge(string $name): array
 function project_art(array $pr, array $imgs): string
 {
     if ($imgs) {
-        return '<img src="' . e(u($imgs[0])) . '" alt="' . e($pr['title']) . '" loading="lazy" decoding="async">';
+        return '<img src="' . e(u(thumb_url($imgs[0]))) . '" alt="' . e($pr['title']) . '" loading="lazy" decoding="async">';
     }
     $m = $pr['mock'] ?? 'pack';
     if ($m === 'pack') {
